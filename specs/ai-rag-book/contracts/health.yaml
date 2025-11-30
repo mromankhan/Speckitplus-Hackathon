@@ -1,0 +1,33 @@
+openapi: 3.0.0
+info:
+  title: Health Check API
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      summary: Health Check
+      operationId: getHealthStatus
+      responses:
+        '200':
+          description: Health check successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "ok"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "error"
+                  message:
+                    type: string
+                    example: "Database connection failed"

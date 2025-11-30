@@ -1,0 +1,78 @@
+openapi: 3.0.0
+info:
+  title: Document Ingestion API
+  version: 1.0.0
+paths:
+  /ingest:
+    post:
+      summary: Ingest a document or chapter into the RAG pipeline
+      operationId: ingestDocument
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - title
+                - content
+                - source_path
+                - url
+              properties:
+                title:
+                  type: string
+                  description: Title of the document or chapter
+                  example: "Chapter 1: Spec-Driven Development"
+                content:
+                  type: string
+                  description: Full markdown content of the document
+                  example: "# Chapter 1\nThis chapter introduces spec-driven development..."
+                source_path:
+                  type: string
+                  description: File path of the original markdown file
+                  example: "book/docs/chapter-1-spec-driven-dev.md"
+                url:
+                  type: string
+                  format: uri
+                  description: Canonical URL of the document on the Docusaurus site
+                  example: "https://example.com/docs/chapter-1"
+                last_modified_at:
+                  type: string
+                  format: date-time
+                  description: Optional timestamp of last modification
+                  example: "2025-11-30T10:00:00Z"
+      responses:
+        '200':
+          description: Document ingested successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Document ingested successfully"
+                  document_id:
+                    type: string
+                    format: uuid
+                    example: "a1b2c3d4-e5f6-7890-1234-567890abcdef"
+        '400':
+          description: Invalid request payload
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Invalid input data"
+        '500':
+          description: Internal server error during ingestion
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Failed to process document"

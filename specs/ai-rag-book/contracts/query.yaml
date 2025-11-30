@@ -1,0 +1,83 @@
+openapi: 3.0.0
+info:
+  title: RAG Query API
+  version: 1.0.0
+paths:
+  /query:
+    post:
+      summary: Query the RAG chatbot for answers based on book content
+      operationId: queryRAGChatbot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - query
+              properties:
+                query:
+                  type: string
+                  description: The user's question or prompt
+                  example: "What is spec-driven development?"
+                context_selection:
+                  type: string
+                  description: Optional user-selected text from the book for contextual Q&A
+                  example: "Spec-driven development is a methodology..."
+                session_id:
+                  type: string
+                  format: uuid
+                  description: Optional session ID for maintaining conversation context
+                  example: "g1h2i3j4-k5l6-7890-abcd-ef0123456789"
+      responses:
+        '200':
+          description: Query processed successfully, answer returned
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  answer:
+                    type: string
+                    example: "Spec-driven development is a methodology that focuses on defining detailed specifications..."
+                  document_references:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        document_id:
+                          type: string
+                          format: uuid
+                          example: "a1b2c3d4-e5f6-7890-1234-567890abcdef"
+                        title:
+                          type: string
+                          example: "Chapter 1: Spec-Driven Development"
+                        url:
+                          type: string
+                          format: uri
+                          example: "https://example.com/docs/chapter-1"
+                  session_id:
+                    type: string
+                    format: uuid
+                    description: The session ID used for this query (newly generated if not provided)
+                    example: "g1h2i3j4-k5l6-7890-abcd-ef0123456789"
+        '400':
+          description: Invalid request payload
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Query text is required"
+        '500':
+          description: Internal server error during query processing
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Failed to retrieve an answer"
